@@ -1,0 +1,49 @@
+main{
+  display: flex;
+  justify-content: center;
+  gap: 120px;
+}
+
+.board-container{
+  border-collapse: collapse;
+  border: 1px solid aqua;
+}
+
+.cell{
+  width: 33px;
+  height: 33px;
+  border: 1px solid aqua;
+}
+
+/* .board-container{
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  width: fit-content; */
+  /* display: flex; */
+  /* gap: 1px; */
+  /* background-color: aqua;
+  border: 1px solid aqua;
+} */
+
+/* .board-container>tr{
+  display: flex;
+  flex-direction: column; */
+  /* gap: 1px; */
+/* } */
+
+/* .cell{
+  aspect-ratio: 1 / 1;
+  height: 33px;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+} */
+
+.boat{
+  background-color: #777;
+}
+
+.ship[data-orientation="h"]{
+  color:white;
+}
