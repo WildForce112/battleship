@@ -19,6 +19,7 @@ export class gameBoard{
       console.log("Ship is overlapsed with another ship");
       return false;
     }
+    ship.orientation = orientation;
     this.ships.push(ship);
     if(orientation === 'horizontal'){
       for(let i = 0; i < ship.length; i++){
