@@ -5,14 +5,12 @@ export class Game{
     this.currentPlayer = player1;
     this.opponentPlayer = player2;
   }
-  getActivePlayer(){
-    return this.currentPlayer;
-  }
-  getOpponent(){
-    return this.opponentPlayer;
-  }
   switchPlayer(){
     this.opponentPlayer = this.currentPlayer;
     this.currentPlayer = this.currentPlayer === this.player1 ? this.player2 : this.player1;
+  }
+  gameOver(){
+    if(this.player1.gameboard.allShipsSunk() || this.player2.gameboard.allShipsSunk()) return true;
+    else return false;
   }
 }
