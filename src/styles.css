@@ -20,6 +20,9 @@ main{
     linear-gradient(to bottom left,  transparent calc(50% - 1px), red, transparent calc(50% + 1px));
   border: 2px solid red;
 }
+.missed{
+  background-color: lightgray;
+}
 
 .boat{
   background-color: rgb(225, 225, 255);
