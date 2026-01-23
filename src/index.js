@@ -1,22 +1,23 @@
 import "./styles.css";
 import { Ship } from "./classes/ship";
-import { gameBoard } from "./classes/gameBoard";
 import { Player } from "./classes/player";
 import { Game } from "./classes/game";
 import { Renderer } from "./render";
-import { handleEvent } from "./events"
+import { UI } from "./events"
 
 
-const player1 = new Player("Dave");
-player1.gameboard.populateBoard();
-// player1.gameboard.addShip(new Ship(4), 4, 4, "horizontal");
-// player1.gameboard.addShip(new Ship(4), 4, 0, "vertical");
+const human = new Player("Dave");
+// human.gameboard.populateBoard();
+// human.gameboard.addShip(new Ship(4), 4, 4, "horizontal");
+human.gameboard.addShip(new Ship(4), 4, 0, "vertical");
 
-const player2 = new Player();
-player2.gameboard.addShip(new Ship(4), 4, 1, "horizontal");
-player2.gameboard.addShip(new Ship(4), 4, 5, "vertical");
+const computer = new Player();
+computer.gameboard.addShip(new Ship(4), 4, 1, "horizontal");
+// computer.gameboard.addShip(new Ship(4), 4, 5, "vertical");
 
-const game = new Game(player1, player2)
+const game = new Game(human, computer)
 Renderer.init(game);
-handleEvent();
-// Renderer.clearBoard(game.player1);
+// Renderer.clearBoard(game.human);
+
+const ui = UI(game);
+ui.startTurn();
