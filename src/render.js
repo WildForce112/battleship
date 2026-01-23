@@ -60,9 +60,21 @@ export const Renderer = (() => {
     renderBoat(game.player1);
     renderBoard(game.player2);
   }
-  function renderDestroyedBoat(id){
-    const cell = document.querySelector(`.computer #${id}`)
+  function renderDestroyedBoat(id, type){
+    const cell = document.querySelector(`${type} #${id}`)
     cell.classList.add('crossed');
   }
-  return { init, clearBoard, renderDestroyedBoat }
+  function renderMissedCell(row, col, type){
+    const target = document.querySelector(`${type} #cell${row * 10 + col}`);
+    target.classList.add('missed');
+  }
+  function renderTurn(player){
+    const currentDisplay = player.isComputer === false ?
+      document.querySelector('.human') : document.querySelector('.computer');
+    const opponentDisplay = player.isComputer === true ?
+      document.querySelector('.human') : document.querySelector('.computer');
+    currentDisplay.style.opacity = 0.5;
+    opponentDisplay.style.opacity = 1;
+  }
+  return { init, clearBoard, renderDestroyedBoat, renderMissedCell, renderTurn }
 })()
