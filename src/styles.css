@@ -8,11 +8,15 @@ main{
   border-collapse: collapse;
 }
 
-.cell{
+.cell, th{
   box-sizing: border-box;
   width: 33px;
   height: 33px;
   border: 1px solid rgb(130, 130, 255);
+}
+
+th{
+  border: none;
 }
 
 .crossed{

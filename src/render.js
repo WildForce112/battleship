@@ -11,9 +11,20 @@ export const Renderer = (() => {
     boardContainer.classList.add('board-container');
     let row = 0;
     let col = 0;
+    let Row = document.createElement('tr');
+    Row.appendChild(document.createElement('th'));
+    for(let i = 0; i < player.gameboard.grid.length; i++){
+      const index = document.createElement('th');
+      index.textContent = String.fromCharCode(65 + i);
+      Row.appendChild(index);
+    }
+    boardContainer.appendChild(Row);
     board.grid.forEach((item) => {
-      const Row = document.createElement('tr');
+      Row = document.createElement('tr');
       col = 0;
+      const emptyCell = document.createElement('th');
+      emptyCell.textContent = row;
+      Row.append(emptyCell);
       item.forEach(() => {
         const cell = document.createElement('td');
         const boat = board.grid[row][col];
