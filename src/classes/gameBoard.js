@@ -10,56 +10,64 @@ export class gameBoard{
     this.ships = [];
     this.missed = [];
   }
-  addShip(ship, row, column, orientation){
-    if(this.isOutOfBound(ship, row, column, orientation)){
+  addShip(ship, char, num, orientation){
+    if(this.isOutOfBound(ship, char, num, orientation)){
       console.log("Ship is out of bounds");
       return false;
     }
-    if(this.isOverLapped(ship, row, column, orientation)){
+    if(this.isOverLapped(ship, char, num, orientation)){
       console.log("Ship is overlapsed with another ship");
       return false;
     }
     ship.orientation = orientation;
     this.ships.push(ship);
+    char = (char.charCodeAt() - 65);
+    num = num - 1;
     if(orientation === 'horizontal'){
       for(let i = 0; i < ship.length; i++){
-        this.grid[row][column + i] = ship;
+        this.grid[num][char + i] = ship;
       }
     }
     else{
       for(let i = 0; i < ship.length; i++){
-        this.grid[row - i][column] = ship;
+        this.grid[num - i][char] = ship;
       }
     }
     return true;
   }
-  isOutOfBound(ship, row, column, orientation){
+  isOutOfBound(ship, char, num, orientation){
+    char = (char.charCodeAt() - 65);
+    num = num - 1;
     if(orientation === 'horizontal'){
-      return column + (ship.length - 1) > 9
+      return char + (ship.length - 1) > 9
     }
-    else return row - (ship.length - 1) < 0
+    else return num - (ship.length - 1) < 0
   }
-  isOverLapped(ship, row, column, orientation){
+  isOverLapped(ship, char, num, orientation){
+    char = (char.charCodeAt() - 65);
+    num = num - 1;
     if(orientation === 'horizontal'){
       for(let i = 0; i < ship.length; i++){
-        if(this.grid[row][column + i] !== null) return true;
+        if(this.grid[num][char + i] !== null) return true;
       }
     }
     else{
       for(let i = 0; i < ship.length; i++){
-        if(this.grid[row - i][column] !== null) return true;
+        if(this.grid[num - i][char] !== null) return true;
       }
     }
     return false;
   }
-  receiveAttack(row, column){
-    const gotHit = this.grid[row][column];
+  receiveAttack(char, num){
+    char = (char.charCodeAt() - 65);
+    num = num - 1;
+    const gotHit = this.grid[num][char];
     if(gotHit === null){
-      this.missed.push([row, column]);
+      this.missed.push([num, char]);
       return false;
     }
     gotHit.hit();
-    console.log("Hit ship at", row, column);
+    console.log("Hit ship at", String.fromCharCode(char + 65), num);
     return true;
   }
   populateBoard(){
