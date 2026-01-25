@@ -75,8 +75,8 @@ export const Renderer = (() => {
     const cell = document.querySelector(`${type} #${id}`)
     cell.classList.add('crossed');
   }
-  function renderMissedCell(row, col, type){
-    const target = document.querySelector(`${type} #cell${row * 10 + col}`);
+  function renderMissedCell(char, num, type){
+    const target = document.querySelector(`${type} #cell${char}${num}`);
     target.classList.add('missed');
   }
   function renderTurn(player){
