@@ -23,7 +23,7 @@ export const Renderer = (() => {
       Row = document.createElement('tr');
       col = 0;
       const emptyCell = document.createElement('th');
-      emptyCell.textContent = row;
+      emptyCell.textContent = row + 1;
       Row.append(emptyCell);
       item.forEach(() => {
         const cell = document.createElement('td');
@@ -35,7 +35,7 @@ export const Renderer = (() => {
           cell.dataset.orientation = boat.orientation === 'horizontal' ? "h" : "v"
         }
         cell.classList.add('cell');
-        cell.id = `cell${board.grid.length * col + row}`;
+        cell.id = `cell${String.fromCharCode(65 + col)}${row + 1}`;
         Row.append(cell);
         col++;
       })
