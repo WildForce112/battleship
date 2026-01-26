@@ -12,11 +12,11 @@ export class gameBoard{
   }
   addShip(ship, char, num, orientation){
     if(this.isOutOfBound(ship, char, num, orientation)){
-      console.log("Ship is out of bounds");
+      // console.log("Ship is out of bounds");
       return false;
     }
     if(this.isOverLapped(ship, char, num, orientation)){
-      console.log("Ship is overlapsed with another ship");
+      // console.log("Ship is overlapsed with another ship");
       return false;
     }
     ship.orientation = orientation;
@@ -67,7 +67,7 @@ export class gameBoard{
       return false;
     }
     gotHit.hit();
-    console.log("Hit ship at", String.fromCharCode(char + 65), num);
+    // console.log("Hit ship at", String.fromCharCode(char + 65), num);
     return true;
   }
   populateBoard(){
