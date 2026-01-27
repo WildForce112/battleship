@@ -73,19 +73,14 @@ export class gameBoard{
   populateBoard(){
     const shipLengths = [2,2,2,2,3,3,3,4,4,5];
     shipLengths.forEach((l) => {
-      let placed = false;
-      while(!placed){
-        const row = randomInt(0, 9);
-        const column = randomInt(0, 9);
-        const orientation = Math.random() < 0.5 ? "horizontal" : "vertical";
-        const ship = new Ship(l);
-        try{
-          this.addShip(ship, row, column, orientation);
-          placed = true;
-        }
-        catch(err){
-          // placement failed => retry
-        }
+      let char = String.fromCharCode(Math.floor(Math.random() * 10 + 65));
+      let num = Math.floor(Math.random() * 10) + 1;
+      let orientation = Math.random() < 0.5 ? "horizontal" : "vertical";
+      const ship = new Ship(l);
+      while(!this.addShip(ship, char, num, orientation)){
+        char = String.fromCharCode(Math.floor(Math.random() * 10 + 65));
+        num = Math.floor(Math.random() * 10) + 1;
+        orientation = Math.random() < 0.5 ? "horizontal" : "vertical";
       }
     })
   }
