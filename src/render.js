@@ -57,17 +57,14 @@ export const Renderer = (() => {
       })
     })
   }
-  function renderBoardAndBoat(player){
-    renderBoard(player);
-    renderBoat(player);
-  }
   function clearBoard(player){
     const display = player.isComputer === true ? document.querySelector('.computer') : document.querySelector('.human')
     display.textContent = '';
     player.gameboard.clearBoard();
   }
   function init(game){
-    renderBoardAndBoat(game.player1);
+    renderBoard(game.player1);
+    renderBoat(game.player1);
     renderBoard(game.player2);
   }
   function renderDestroyedBoat(id, type){
@@ -86,5 +83,9 @@ export const Renderer = (() => {
     currentDisplay.style.opacity = 0.5;
     opponentDisplay.style.opacity = 1;
   }
-  return { init, clearBoard, renderBoardAndBoat, renderDestroyedBoat, renderMissedCell, renderTurn }
+  function renderButtons(switchParam){
+    const buttons = document.querySelector('.buttons');
+    buttons.style.opacity = switchParam ? 1 : 0;
+  }
+  return { init, clearBoard, renderDestroyedBoat, renderMissedCell, renderTurn, renderButtons }
 })()
