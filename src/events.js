@@ -79,7 +79,7 @@ const UI = ((game) => {
       checkForSunkedShip();
       if (game.gameOver()) {
         setTimeout(() => {
-          alert(`${game.currentPlayer} wins`)
+          alert(`${game.currentPlayer.name} wins`)
         }, 1);
         return "over";
       };
@@ -92,7 +92,8 @@ const UI = ((game) => {
   function gameOver(){
     Renderer.clearBoard(game.player1);
     Renderer.clearBoard(game.player2);
-    startTurn();
+    Renderer.init(game);
+    addButtons();
   }
 
   function handleClick(e){
@@ -107,7 +108,6 @@ const UI = ((game) => {
     if(result === 'miss') endTurn();
     else if(result === 'over'){
       gameOver();
-      addButtons();
     }
   }
 
@@ -160,21 +160,26 @@ const UI = ((game) => {
   }
 
   function handleStartButton(e){
-    startTurn();
-    removeButtons();
+    if(game.player1.gameboard.checkEmptyBoard() || 
+      game.player2.gameboard.checkEmptyBoard()) {
+        alert("Gameboard is empty");
+      }
+    else{
+      removeButtons();
+      startTurn();
+    }
   }
 
   function handleRandomButton(e){
     Renderer.clearBoard(game.player1);
     game.player1.gameboard.populateBoard();
-    console.log("Human", game.player1.gameboard.grid);
     Renderer.clearBoard(game.player2);
     game.player2.gameboard.populateBoard();
-    console.log("Computer", game.player2.gameboard.grid);
     Renderer.init(game);
   }
 
   function addButtons(){
+    Renderer.renderButtons(true);
     const startBtn = document.querySelector('.startBtn')
     const randomBtm = document.querySelector('.randomBtn')
     startBtn.addEventListener('click', handleStartButton);
@@ -182,15 +187,21 @@ const UI = ((game) => {
   }
 
   function removeButtons(){
+    Renderer.renderButtons(false);
     const startBtn = document.querySelector('.startBtn')
     const randomBtm = document.querySelector('.randomBtn')
     startBtn.removeEventListener('click', handleStartButton);
     randomBtm.removeEventListener('click', handleRandomButton);
   }
 
+  function init(){
+    Renderer.init(game);
+    addButtons();
+  }
+
   opponentBoard.addEventListener('click', handleClick);
 
-  return { addButtons }
+  return { init }
 })
 
 export { UI }
