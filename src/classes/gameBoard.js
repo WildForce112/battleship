@@ -76,8 +76,7 @@ export class gameBoard{
     this.missed = [];
   }
   checkEmptyBoard(){
-    if(this.ships == []) return true;
-    else return false;
+    return this.ships.length === 0  
   }
   populateBoard(){
     // clearBoard();
