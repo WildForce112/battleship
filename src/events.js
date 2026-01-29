@@ -61,7 +61,6 @@ const UI = ((game) => {
   const opponentBoard = document.querySelector('.computer')
   let enabled = false;
 
-
   function attackFromCell(cell){
     const index = cell.id.slice(4);
     const char = index.slice(0, 1);
@@ -93,7 +92,7 @@ const UI = ((game) => {
   function gameOver(){
     Renderer.clearBoard(game.player1);
     Renderer.clearBoard(game.player2);
-    console.log(game.currentPlayer);
+    startTurn();
   }
 
   function handleClick(e){
@@ -108,6 +107,7 @@ const UI = ((game) => {
     if(result === 'miss') endTurn();
     else if(result === 'over'){
       gameOver();
+      addButtons();
     }
   }
 
@@ -159,9 +159,38 @@ const UI = ((game) => {
     }
   }
 
+  function handleStartButton(e){
+    startTurn();
+    removeButtons();
+  }
+
+  function handleRandomButton(e){
+    Renderer.clearBoard(game.player1);
+    game.player1.gameboard.populateBoard();
+    console.log("Human", game.player1.gameboard.grid);
+    Renderer.clearBoard(game.player2);
+    game.player2.gameboard.populateBoard();
+    console.log("Computer", game.player2.gameboard.grid);
+    Renderer.init(game);
+  }
+
+  function addButtons(){
+    const startBtn = document.querySelector('.startBtn')
+    const randomBtm = document.querySelector('.randomBtn')
+    startBtn.addEventListener('click', handleStartButton);
+    randomBtm.addEventListener('click', handleRandomButton);
+  }
+
+  function removeButtons(){
+    const startBtn = document.querySelector('.startBtn')
+    const randomBtm = document.querySelector('.randomBtn')
+    startBtn.removeEventListener('click', handleStartButton);
+    randomBtm.removeEventListener('click', handleRandomButton);
+  }
+
   opponentBoard.addEventListener('click', handleClick);
 
-  return { startTurn }
+  return { addButtons }
 })
 
 export { UI }
