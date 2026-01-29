@@ -70,7 +70,13 @@ export class gameBoard{
     // console.log("Hit ship at", String.fromCharCode(char + 65), num);
     return true;
   }
+  clearBoard(){
+    this.grid = Array.from({ length: 10}, () => Array(10).fill(null));
+    this.ships = [];
+    this.missed = [];
+  }
   populateBoard(){
+    // clearBoard();
     const shipLengths = [2,2,2,2,3,3,3,4,4,5];
     shipLengths.forEach((l) => {
       let char = String.fromCharCode(Math.floor(Math.random() * 10 + 65));
