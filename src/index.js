@@ -6,19 +6,16 @@ import { Renderer } from "./render";
 import { UI } from "./events"
 
 
-const human = new Player("Dave");
-// human.gameboard.populateBoard();
-human.gameboard.addShip(new Ship(4), 'A', 1, "horizontal");
-human.gameboard.addShip(new Ship(4), 'J', 4, "vertical");
+(function(){
+  const human = new Player("William");
+  human.gameboard.addShip(new Ship(4), 'A', 1, "horizontal");
 
-const computer = new Player();
-computer.gameboard.addShip(new Ship(4), 'B', 5, "horizontal");
-computer.gameboard.addShip(new Ship(4), 'F', 5, "vertical");
+  const computer = new Player();
+  computer.gameboard.addShip(new Ship(4), 'A', 1, "horizontal");
 
-const game = new Game(human, computer)
-Renderer.init(game);
+  const game = new Game(human, computer)
 
-// // Renderer.clearBoard(game.human);
+  const ui = UI(game);
+  ui.init();
+})();
 
-const ui = UI(game);
-ui.startTurn();
