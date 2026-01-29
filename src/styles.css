@@ -1,5 +1,13 @@
 main{
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5vh;
+  height: 80vh;
+}
+
+.boards{
+  display: flex;
   justify-content: center;
   gap: 120px;
 }
@@ -59,4 +67,9 @@ th{
 }
 .horizontal.end{
   border-right: 2px solid blue;
+}
+
+.buttons{
+  display: flex;
+  justify-content: center;
 }

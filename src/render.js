@@ -1,11 +1,9 @@
 import { gameBoard } from "./classes/gameBoard";
 
 export const Renderer = (() => {
-  const mainBody = document.querySelector('main');
   function renderBoard(player){
-    let boardDisplay
-    if(player.isComputer == true) boardDisplay = document.querySelector('.computer');
-    else boardDisplay = document.querySelector('.human')
+    const boardDisplay = player.isComputer === true ?
+      document.querySelector('.computer') : document.querySelector('.human');
     const board = player.gameboard;
     const boardContainer = document.createElement('table');
     boardContainer.classList.add('board-container');
@@ -43,7 +41,6 @@ export const Renderer = (() => {
       boardContainer.appendChild(Row);
     });
     boardDisplay.appendChild(boardContainer);
-    mainBody.appendChild(boardDisplay);
   }
   function renderBoat(player){
     const board = player.gameboard;
@@ -60,15 +57,17 @@ export const Renderer = (() => {
       })
     })
   }
+  function renderBoardAndBoat(player){
+    renderBoard(player);
+    renderBoat(player);
+  }
   function clearBoard(player){
     const display = player.isComputer === true ? document.querySelector('.computer') : document.querySelector('.human')
     display.textContent = '';
-    player.gameboard = new gameBoard();
-    renderBoard(player);
+    player.gameboard.clearBoard();
   }
   function init(game){
-    renderBoard(game.player1);
-    renderBoat(game.player1);
+    renderBoardAndBoat(game.player1);
     renderBoard(game.player2);
   }
   function renderDestroyedBoat(id, type){
@@ -87,5 +86,5 @@ export const Renderer = (() => {
     currentDisplay.style.opacity = 0.5;
     opponentDisplay.style.opacity = 1;
   }
-  return { init, clearBoard, renderDestroyedBoat, renderMissedCell, renderTurn }
+  return { init, clearBoard, renderBoardAndBoat, renderDestroyedBoat, renderMissedCell, renderTurn }
 })()
